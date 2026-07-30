@@ -1,3 +1,4 @@
+from guardrails.input_guard import InputGuard
 from services.context_builder import ContextBuilder
 from services.response_parser import ResponseParser
 from prompts.insurance_prompt import insurance_prompt
@@ -11,6 +12,11 @@ class InsuranceService:
         self.llm = get_llm()
 
     def ask(self, customer_id, question):
+
+        is_valid, message = InputGuard.validate(question)
+
+        if not is_valid:
+            return message
 
         context = self.context_builder.build_context(customer_id)
 
