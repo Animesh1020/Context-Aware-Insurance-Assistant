@@ -1,8 +1,13 @@
-from services.context_builder import ContextBuilder
+from services.insurance_service import InsuranceService
 
 
-builder = ContextBuilder()
+assistant = InsuranceService()
 
-context = builder.build_context("C101")
+customer_id = "C101"
 
-print(context)
+question = input("Ask your insurance question: ")
+
+response = assistant.ask(customer_id, question)
+
+print("\nAI Response:\n")
+print(response)
