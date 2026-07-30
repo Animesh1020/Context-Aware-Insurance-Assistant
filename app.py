@@ -1,13 +1,34 @@
+from data.customers import customers
 from services.insurance_service import InsuranceService
-
 
 assistant = InsuranceService()
 
-customer_id = "C101"
+line = "_" * 70
 
-question = input("Ask your insurance question: ")
+print(line)
+print("        Context-Aware Insurance Assistant")
+print(line)
+
+print("\nAvailable Customers\n")
+
+for customer_id, customer in customers.items():
+    print(f"{customer_id} - {customer['name']}")
+
+while True:
+
+    customer_id = input("\nEnter Customer ID: ").strip().upper()
+
+    if customer_id in customers:
+        break
+
+    print("\nInvalid Customer ID. Please select a valid customer.")
+
+question = input("\nAsk your insurance question: ")
 
 response = assistant.ask(customer_id, question)
 
-print("\nAI Response:\n")
+print(f"\n{line}")
+print("AI Response")
+print(line)
 print(response)
+print(line)

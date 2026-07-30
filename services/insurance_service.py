@@ -1,12 +1,14 @@
 from services.context_builder import ContextBuilder
+from services.response_parser import ResponseParser
 from prompts.insurance_prompt import insurance_prompt
-from models.gemini_model import model
+from models.gemini_model import get_llm
 
 
 class InsuranceService:
 
     def __init__(self):
         self.context_builder = ContextBuilder()
+        self.llm = get_llm()
 
     def ask(self, customer_id, question):
 
@@ -25,6 +27,6 @@ class InsuranceService:
             }
         )
 
-        response = model.invoke(prompt)
+        response = self.llm.invoke(prompt)
 
-        return response.content
+        return ResponseParser.parse(response)
