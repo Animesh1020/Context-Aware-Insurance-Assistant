@@ -1,4 +1,5 @@
 from guardrails.input_guard import InputGuard
+from guardrails.output_guard import OutputGuard
 from services.context_builder import ContextBuilder
 from services.response_parser import ResponseParser
 from prompts.insurance_prompt import insurance_prompt
@@ -35,4 +36,6 @@ class InsuranceService:
 
         response = self.llm.invoke(prompt)
 
-        return ResponseParser.parse(response)
+        parsed_response = ResponseParser.parse(response)
+
+        return OutputGuard.validate(parsed_response)
