@@ -1,8 +1,8 @@
-from models.gemini_model import get_llm
+from services.context_builder import ContextBuilder
 
 
-llm = get_llm()
+builder = ContextBuilder()
 
-response = llm.invoke("Hello Gemini! Introduce yourself in one sentence.")
+context = builder.build_context("C101")
 
-print(response.content)
+print(context)
